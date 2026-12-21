@@ -1,0 +1,3 @@
+# Source snapshot manifests verify exact CSV bytes.
+# Prevent platform-specific line-ending conversion of checked-in fixtures.
+data/raw/** -text
