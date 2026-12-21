@@ -4,11 +4,29 @@ A reproducible analytics-engineering project that turns fictional marketing, CRM
 
 **Scope:** synthetic data only; a local Python/SQLite implementation. Optional enterprise integration files are supplied but are not represented as executed production deployments.
 
-The static project site and interactive dashboard are provided in [docs/index.html](docs/index.html) and [docs/dashboard.html](docs/dashboard.html).
+**[Explore the live project](https://saylibhangale.github.io/marketing-intelligence-platform/) · [Open the interactive dashboard](https://saylibhangale.github.io/marketing-intelligence-platform/dashboard.html) · [View validation evidence](docs/cloud_verification/phase10_evidence.json)**
+
+## Demonstration results
+
+| Verified metric | Result |
+|---|---:|
+| Accepted synthetic leads | 17,097 |
+| Marketing spend | $152,196.46 |
+| Attributed won revenue | $4,928,499.00 |
+| Regression tests | 74 / 74 passed |
+
+The valid source fixture quarantined 11 records and published a verified release. The intentionally severe fixture quarantined 1,722 records, was blocked, and preserved the last-good dashboard. Replay skipped duplicate ingestion and recovery was recorded. The figures demonstrate pipeline correctness on fictional data; they are not business performance claims.
+
+[Build verification](BUILD_VERIFICATION.txt) · [Regression test log](docs/cloud_verification/phase10_regression_tests.txt)
 
 ## Quick start (Windows / macOS / Linux)
 
 1. Clone or download this repository and open the project folder.
+
+   ```bash
+   git clone https://github.com/saylibhangale/marketing-intelligence-platform.git
+   cd marketing-intelligence-platform
+   ```
 2. Confirm Python 3.10 or newer: `python --version` (use `python3` on systems where appropriate).
 3. Run the final demonstration:
 
@@ -77,7 +95,7 @@ python -m src.scheduled_run --source data/raw/dirty
 python -m src.monitor
 ```
 
-See `docs/Phase_09_Scheduling_and_Monitoring.md` for optional Windows scheduling, required permissions and its verification steps.
+See [Scheduling and monitoring](docs/Phase_09_Scheduling_and_Monitoring.md) for optional Windows scheduling, required permissions and its verification steps.
 
 ## Repository layout
 
@@ -103,4 +121,4 @@ See `docs/Phase_09_Scheduling_and_Monitoring.md` for optional Windows scheduling
 
 The dataset is fictional and does not contain employer or customer records. Generated local audit files and temporary outputs are excluded from source control.
 
-For the reproducible end-to-end validation procedure, see `docs/Phase_10_Final_Delivery.md`. Final build evidence is recorded in `BUILD_VERIFICATION.txt`, with the machine-readable evidence and regression test log under `docs/cloud_verification/`.
+For the reproducible end-to-end validation procedure, see [End-to-end validation](docs/Phase_10_Final_Delivery.md). Final build evidence is recorded in [BUILD_VERIFICATION.txt](BUILD_VERIFICATION.txt), with the [machine-readable evidence](docs/cloud_verification/phase10_evidence.json) and [regression test log](docs/cloud_verification/phase10_regression_tests.txt).
