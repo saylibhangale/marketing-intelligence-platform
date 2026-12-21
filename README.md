@@ -1,5 +1,7 @@
 # Marketing Intelligence & Automated Data Quality Platform
 
+[![Continuous testing](https://github.com/saylibhangale/marketing-intelligence-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/saylibhangale/marketing-intelligence-platform/actions/workflows/ci.yml)
+
 A reproducible analytics-engineering project that turns fictional marketing, CRM and sales snapshots into a trusted KPI dashboard. It demonstrates a repeatable batch pipeline, data-quality gates, dimensional modeling, reconciliation, fault isolation and independent monitoring.
 
 **Scope:** synthetic data only; a local Python/SQLite implementation. Optional enterprise integration files are supplied but are not represented as executed production deployments.
@@ -79,6 +81,18 @@ Daily execution and hourly monitoring are separate responsibilities. The Phase 9
 | mart_campaign_cohort_daily | One campaign and lead acquisition/calendar date |
 
 Opportunity revenue is aggregated before joining to leads, eliminating one-to-many fanout. The mart retains spend-only and lead-only campaign days. Monetary reconciliation uses integer cents. Attributed won revenue follows the lead acquisition cohort and reflects eventual sales outcomes in the source snapshot. It is not causal lift or revenue on the invoice date. Cost per won lead is not true CAC; the ROI proxy excludes other costs.
+
+## Continuous testing
+
+[GitHub Actions](https://github.com/saylibhangale/marketing-intelligence-platform/actions/workflows/ci.yml) runs the full end-to-end demonstration and regression suite on every push to `main` and pull request targeting `main`. It can also be started manually with **Run workflow**.
+
+| Runner | Python |
+|---|---|
+| Ubuntu | 3.10, 3.13 |
+| Windows | 3.13 |
+| macOS | 3.13 |
+
+Each job checks fixture integrity, pipeline publication, SQL-to-CSV reconciliation, quality blocking, replay and recovery, and all regression tests. Validation evidence and test logs are retained as workflow artifacts for 14 days. Failed checks fail the job; no deployment credentials or external database services are needed. The workflow validates the local Python/SQLite implementation, not the optional Power BI/PostgreSQL integrations.
 
 ## Reproducible evidence
 
