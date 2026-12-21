@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: marketing
+      POSTGRES_USER: marketing
+      POSTGRES_PASSWORD: ${DEMO_PG_PASSWORD:-marketing_demo_local}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - marketing_warehouse_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U marketing -d marketing"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  marketing_warehouse_data:

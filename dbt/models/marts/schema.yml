@@ -1,0 +1,17 @@
+version: 2
+models:
+  - name: mart_campaign_cohort_daily
+    description: One row per campaign and acquisition/activity date; opportunity outcome attributed to acquisition cohort.
+    columns:
+      - name: campaign_id
+        tests: [not_null]
+      - name: report_date
+        tests: [not_null]
+  - name: mart_campaign_summary
+    columns:
+      - name: campaign_id
+        tests: [unique, not_null]
+  - name: mart_channel_summary
+    columns:
+      - name: channel
+        tests: [unique, not_null]

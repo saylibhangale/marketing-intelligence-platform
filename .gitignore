@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+data/landing/
+data/staging.sqlite*
+logs/
+data/warehouse.sqlite*
+data/bi/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+data/report/
+
+data/automation/
+
+data/monitoring/
+
+# Phase 10 generated local evidence (retain privately; share reviewed snapshots)
+demo/phase10/
+.env
+.env.*
+!.env.example

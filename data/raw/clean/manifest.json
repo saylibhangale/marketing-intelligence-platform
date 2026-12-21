@@ -1,0 +1,55 @@
+{
+  "generator_version": "2.0",
+  "seed": 42,
+  "fixture_profile": "clean",
+  "period_start": "2026-09-01",
+  "snapshot_date": "2026-11-29",
+  "snapshot_type": "full",
+  "files": {
+    "campaigns.csv": {
+      "rows": 8,
+      "sha256": "eb02603dbc073d1d0ffe686ef382223e10338645398c26ea26f9218af3ff7518",
+      "columns": [
+        "campaign_id",
+        "campaign_name",
+        "channel",
+        "region"
+      ]
+    },
+    "campaign_daily.csv": {
+      "rows": 720,
+      "sha256": "2bfedef3e0160a064cb30937d5d820a2030e8b18c90e96c723518b0e1e53e9da",
+      "columns": [
+        "campaign_id",
+        "activity_date",
+        "impressions",
+        "clicks",
+        "spend_cents"
+      ]
+    },
+    "leads.csv": {
+      "rows": 17097,
+      "sha256": "d32d56a2a5c53931614cdd4454a968e5b073bedf5b150cfd3ccecf03deef4686",
+      "columns": [
+        "lead_id",
+        "customer_id",
+        "campaign_id",
+        "acquired_date",
+        "mql_date",
+        "sql_date"
+      ]
+    },
+    "opportunities.csv": {
+      "rows": 4779,
+      "sha256": "971f60a20f044e4269c74126e8bcb5c95d3bfe42335d5e8d96b1a8b89c14d745",
+      "columns": [
+        "opportunity_id",
+        "lead_id",
+        "created_date",
+        "close_date",
+        "status",
+        "won_revenue_cents"
+      ]
+    }
+  }
+}

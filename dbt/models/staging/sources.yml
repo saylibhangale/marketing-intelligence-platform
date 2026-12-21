@@ -1,0 +1,31 @@
+version: 2
+sources:
+  - name: warehouse
+    schema: marketing_warehouse
+    tables:
+      - name: dim_campaign
+        columns:
+          - name: campaign_id
+            tests: [not_null, unique]
+      - name: dim_date
+        columns:
+          - name: calendar_date
+            tests: [not_null, unique]
+      - name: dim_customer
+        columns:
+          - name: customer_id
+            tests: [not_null, unique]
+      - name: fact_campaign_daily
+        columns:
+          - name: campaign_id
+            tests: [not_null]
+          - name: activity_date
+            tests: [not_null]
+      - name: fact_lead
+        columns:
+          - name: lead_id
+            tests: [not_null, unique]
+      - name: fact_opportunity
+        columns:
+          - name: opportunity_id
+            tests: [not_null, unique]

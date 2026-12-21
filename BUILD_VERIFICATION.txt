@@ -1,0 +1,13 @@
+PHASE 10 BUILD VERIFICATION
+The isolated final demonstration passed in the Linux build environment on 2026-12-21.
+Regression suite: 74/74 tests; 29.694 seconds.
+Full demo: 33.159 seconds (machine-specific timing).
+Independent SQL fact aggregates, campaign-day CSV and reported totals matched.
+17,097 accepted synthetic leads; 10,267 MQLs; 5,510 SQLs; 1,358 won leads;
+1,449 won opportunities; $152,196.46 accepted marketing spend; $4,928,499.00 attributed won revenue.
+Valid dirty fixture had 11 quarantined rows; intentional severe fixture had 1,722 and was blocked.
+Last-good dashboard preserved; repeated incident deduplicated; valid replay skipped ingestion;
+recovery and artifact integrity verified; simulated stale publication flagged without altering live state.
+See docs/cloud_verification/phase10_evidence.json and phase10_regression_tests.txt.
+Run python run_phase10.py to produce new local evidence; build timing is not a Windows benchmark.
+Native Power BI, actual PostgreSQL/dbt runtime, Windows task registration, Airflow and cloud integrations remain unverified or unimplemented as described in README.md.

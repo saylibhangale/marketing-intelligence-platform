@@ -1,0 +1,20 @@
+{
+  "clean_counts": {
+    "campaigns.csv": 8,
+    "campaign_daily.csv": 720,
+    "leads.csv": 17097,
+    "opportunities.csv": 4779
+  },
+  "injected_count": {
+    "campaigns.csv": 0,
+    "campaign_daily.csv": 0,
+    "leads.csv": 0,
+    "opportunities.csv": 0
+  },
+  "injected_reasons": {
+    "campaigns.csv": [],
+    "campaign_daily.csv": [],
+    "leads.csv": [],
+    "opportunities.csv": []
+  }
+}

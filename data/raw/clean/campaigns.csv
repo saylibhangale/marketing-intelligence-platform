@@ -1,0 +1,9 @@
+campaign_id,campaign_name,channel,region
+C001,Brand search,Paid Search,US
+C002,Product discovery,Paid Search,Canada
+C003,Spring awareness,Paid Social,US
+C004,Product retargeting,Paid Social,UK
+C005,Lead nurture,Email,US
+C006,Product newsletter,Email,Canada
+C007,Product demo webinar,Webinars,US
+C008,Partner webinar,Webinars,UK

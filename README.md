@@ -1,0 +1,106 @@
+# Marketing Intelligence & Automated Data Quality Platform
+
+A reproducible analytics-engineering project that turns fictional marketing, CRM and sales snapshots into a trusted KPI dashboard. It demonstrates a repeatable batch pipeline, data-quality gates, dimensional modeling, reconciliation, fault isolation and independent monitoring.
+
+**Scope:** synthetic data only; a local Python/SQLite implementation. Optional enterprise integration files are supplied but are not represented as executed production deployments.
+
+The static project site and interactive dashboard are provided in [docs/index.html](docs/index.html) and [docs/dashboard.html](docs/dashboard.html).
+
+## Quick start (Windows / macOS / Linux)
+
+1. Clone or download this repository and open the project folder.
+2. Confirm Python 3.10 or newer: `python --version` (use `python3` on systems where appropriate).
+3. Run the final demonstration:
+
+```bash
+python run_phase10.py
+```
+
+Windows users may double-click `RUN_PHASE_10_WINDOWS.bat`. No third-party Python packages, network services or database server are required for the local demonstration.
+
+The runner creates a fresh, timestamped **isolated** workspace beneath `demo/phase10/`. It does not modify your separate Phase 9 release, register tasks or publish online. It exercises normal publication, a deliberately blocked source, incident deduplication, replay and recovery, simulated stale publication, direct SQL-to-CSV reconciliation and the complete test suite. On success, open the printed `index.html` path in Chrome or Edge to access the evidence, dashboard and monitor. On failure, inspect `failure.json` and the test log if available.
+
+## Business problem and users
+
+Marketing analysts often need to combine campaign spend, CRM lead progression and sales outcomes across sources. Manual validation creates a risk of duplicated revenue and unreliable reports. The platform automates those checks and prevents a bad batch from replacing the latest trusted report.
+
+- Marketing: funnel trends, channel and campaign comparisons, spend, conversion and ROI proxy.
+- Sales: MQL-to-SQL transition and eventual won outcomes.
+- Finance: accepted spend and won-revenue reconciliation.
+- Analytics engineering: run audit, quality exceptions, stale publication and operational incidents.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  S["Synthetic source snapshots: campaign, spend, CRM, opportunity"] --> I["Hash and archive; idempotent SQLite staging"]
+  I --> Q{"Quality, quarantine and reconciliation gate"}
+  Q -->|Pass| W["Dimensional warehouse: separate fact grains"]
+  Q -->|Block| A["Run audit and local incident; preserve trusted release"]
+  W --> M["Campaign-day SQL mart and BI-ready CSV"]
+  M --> R["Report exporter and bundle verification"]
+  R --> P["Atomic current HTML release"]
+  P --> D["Interactive marketing dashboard"]
+  P --> H["Independent health watchdog"]
+  A --> H
+  H --> O["Monitor HTML, integrity, freshness and recovery"]
+```
+
+Daily execution and hourly monitoring are separate responsibilities. The Phase 9 Windows scheduler registration script is optional and must be exercised on a Windows laptop to claim unattended scheduling.
+
+## Data model
+
+| Table | Grain |
+|---|---|
+| dim_campaign | One campaign |
+| dim_date | One calendar day |
+| dim_customer | One synthetic prospect/account identity |
+| fact_campaign_daily | One campaign and activity date |
+| fact_lead | One acquired lead |
+| fact_opportunity | One sales opportunity |
+| mart_campaign_cohort_daily | One campaign and lead acquisition/calendar date |
+
+Opportunity revenue is aggregated before joining to leads, eliminating one-to-many fanout. The mart retains spend-only and lead-only campaign days. Monetary reconciliation uses integer cents. Attributed won revenue follows the lead acquisition cohort and reflects eventual sales outcomes in the source snapshot. It is not causal lift or revenue on the invoice date. Cost per won lead is not true CAC; the ROI proxy excludes other costs.
+
+## Reproducible evidence
+
+The Phase 10 runner checks business metric totals directly in the warehouse facts and independently in the exported campaign-day CSV, compares both with the published totals, checks duplicate grain and verifies that the rejected run leaves the dashboard hash unchanged. It also runs the existing regression tests.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+For an actual day-to-day local run (not the isolated demo):
+
+```bash
+python -m src.scheduled_run --source data/raw/dirty
+python -m src.monitor
+```
+
+See `docs/Phase_09_Scheduling_and_Monitoring.md` for optional Windows scheduling, required permissions and its verification steps.
+
+## Repository layout
+
+- `src/` — deterministic data creation, ingestion, quality, warehouse, reporting, orchestration and monitor.
+- `data/raw/` — reproducible synthetic source fixtures.
+- `design/` — SQL schema and metric definitions.
+- `tests/` — automated local regression tests.
+- `powerbi/` — HTML dashboard template; Power BI import guidance, DAX and theme.
+- `dbt/`, `compose.yaml`, `requirements-postgres.txt` — optional PostgreSQL/dbt integration materials.
+- `docs/` — technical phase documentation, architecture, and final validation instructions.
+- `run_phase10.py` — final isolated evidence runner.
+
+## Verification boundaries
+
+| Capability | Status |
+|---|---|
+| Python/SQLite local pipeline and SQL marts | Tested in the local demo and regression suite |
+| Static HTML marketing dashboard and operational monitor | Generated locally; filter interactions require opening in a full browser |
+| Native Power BI Desktop report | Build instructions, DAX and theme supplied; PBIX not assembled/verified |
+| PostgreSQL and dbt | Integration configuration/models supplied; actual runtime needs verification |
+| Windows Task Scheduler | Registration script supplied; actual unattended installation remains a separate step |
+| Airflow, cloud scheduling/deployment, email/Slack notifications | Not implemented in this local project |
+
+The dataset is fictional and does not contain employer or customer records. Generated local audit files and temporary outputs are excluded from source control.
+
+For the reproducible end-to-end validation procedure, see `docs/Phase_10_Final_Delivery.md`. Final build evidence is recorded in `BUILD_VERIFICATION.txt`, with the machine-readable evidence and regression test log under `docs/cloud_verification/`.
