@@ -15,7 +15,7 @@ class PipelineTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.root = Path(self.temp.name)
+        self.root = Path(self.temp.name).resolve()
         self.dirty = ROOT / "data/raw/dirty"
         self.severe = ROOT / "data/raw/severe"
         self.current = self.root / "data/automation/Current_Dashboard.html"
