@@ -1,6 +1,6 @@
 
 /* Consistent letter spacing for report and section headings. */
-h1,h2,h3,h4,h5,h6,.snapshot h2,.page-title h1,.panel h2,.value.ok,.value.warn{letter-spacing:1px}
+h1,h2,h3,h4,h5,h6,.snapshot h2,.page-title h1,.panel h2,.value.ok,.value.warn{letter-spacing:1.5px}
 /* macOS uses the native system typeface; other platforms use embedded DM Sans. */
 /*
 Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
