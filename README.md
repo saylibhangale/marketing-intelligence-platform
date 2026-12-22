@@ -8,6 +8,14 @@ A reproducible analytics-engineering project that turns fictional marketing, CRM
 
 **[Explore the live project](https://saylibhangale.github.io/marketing-intelligence-platform/) · [Open the interactive dashboard](https://saylibhangale.github.io/marketing-intelligence-platform/dashboard.html) · [View validation evidence](docs/cloud_verification/phase10_evidence.json)**
 
+## Native Power BI report
+
+The native Power BI Desktop report contains four pages covering executive KPIs, marketing funnel and channel performance, source-to-warehouse reconciliation, and data-quality monitoring. It uses embedded synthetic snapshot data and DAX measures.
+
+**[Download the Power BI report (PBIX)](docs/Marketing_Automation_Intelligence_Project.pbix)** · [Explore the browser dashboard](https://saylibhangale.github.io/marketing-intelligence-platform/dashboard.html)
+
+Open the PBIX in Power BI Desktop for interactive analysis. The browser dashboard is a separate HTML presentation of the project; the Power BI report is a fixed snapshot.
+
 ## Demonstration results
 
 | Verified metric | Result |
@@ -92,7 +100,7 @@ Opportunity revenue is aggregated before joining to leads, eliminating one-to-ma
 | Windows | 3.13 |
 | macOS | 3.13 |
 
-Each job checks fixture integrity, pipeline publication, SQL-to-CSV reconciliation, quality blocking, replay and recovery, and all regression tests. Validation evidence and test logs are retained as workflow artifacts for 14 days. Failed checks fail the job; no deployment credentials or external database services are needed. The workflow validates the local Python/SQLite implementation, not the optional Power BI/PostgreSQL integrations.
+Each job checks fixture integrity, pipeline publication, SQL-to-CSV reconciliation, quality blocking, replay and recovery, and all regression tests. Validation evidence and test logs are retained as workflow artifacts for 14 days. Failed checks fail the job; no deployment credentials or external database services are needed. The workflow validates the local Python/SQLite implementation, separately from the native Power BI report and optional PostgreSQL integration.
 
 ## Reproducible evidence
 
@@ -128,7 +136,7 @@ See [Scheduling and monitoring](docs/Phase_09_Scheduling_and_Monitoring.md) for 
 |---|---|
 | Python/SQLite local pipeline and SQL marts | Tested in the local demo and regression suite |
 | Static HTML marketing dashboard and operational monitor | Generated locally; filter interactions require opening in a full browser |
-| Native Power BI Desktop report | Build instructions, DAX and theme supplied; PBIX not assembled/verified |
+| Native Power BI Desktop report | Downloadable PBIX with embedded synthetic data; open in Power BI Desktop for interactive analysis |
 | PostgreSQL and dbt | Integration configuration/models supplied; actual runtime needs verification |
 | Windows Task Scheduler | Registration script supplied; actual unattended installation remains a separate step |
 | Airflow, cloud scheduling/deployment, email/Slack notifications | Not implemented in this local project |
